@@ -1,6 +1,6 @@
 "use client";
 
-import { X, Link } from "lucide-react";
+import { Link, X } from "lucide-react";
 import { useEffect } from "react";
 
 // Function to extract the domain from the URL
@@ -58,7 +58,7 @@ export default function Modal({ post, onClose }) {
         <footer className="text-gray-300 text-xs mt-4">
           <p>Fuentes:</p>
           {post.sources.map((source, index) => (
-            <div key={index} className="mb-1 flex items-center gap-2">
+            <div key={index} className="mb-1 mt-2 flex items-center gap-2">
               <Link size={16} className="text-blue-300" />
               <a
                 href={source}
