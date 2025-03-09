@@ -44,6 +44,11 @@ else:
             desc = soup.find("h2")
             if desc:
                 desc = desc.text
+            img = soup.find("img", class_="object-contain")
+            if img:
+                img = img.attrs["src"]
+                if news_site == "cronista":
+                    img = img[24:]
             article = {
                 "id": article_id,
                 "url": soup.find("span", string="Ver nota completa").parent.attrs[
@@ -51,39 +56,27 @@ else:
                 ],
                 "title": a.text,
                 "description": desc,
+                "image": img,
                 "content": [li.text for li in soup.select("div.prose ul > li")],
             }
             articles_json[news_site].append(article)
             article_id += 1
+    with open("articles.json", "w") as f:
+        f.write(json.dumps(articles_json))
 
-# Get titles only
-if Path("titles.json").exists():
-    with open("titles.json", "r") as f:
-        titles_json = json.loads(f.read())
-else:
-    titles_json = {}
-    for news_site, article_list in articles_json.items():
-        titles_json[news_site] = []
-        for article in article_list:
-            titles_json[news_site].append(
-                [
-                    {
-                        "id": article["id"],
-                        "title": article["title"],
-                        "url": article["url"],
-                        "description": article["description"],
-                        "content": article["content"],
-                    }
-                ]
-            )
-    with open("titles.json", "w") as f:
-        f.write(json.dumps(titles_json))
 
 # Merge articles into events
 if Path("events.json").exists():
     with open("events.json", "r") as f:
         events_json = json.loads(f.read())
 else:
+    titles_json = {}
+    for news_site, article_list in articles_json.items():
+        titles_json[news_site] = []
+        for article in article_list:
+            titles_json[news_site].append(
+                [{"id": article["id"], "title": article["title"]}]
+            )
     r = genai.Client(api_key=GEMINI_KEYS[0]).models.generate_content(
         model=GEMINI_MODEL,
         contents="""Eres un periodista profesional de Argentina y se te van a dar datos en formato JSON de las noticias del día de hoy de cada sitio de noticias principal del país.
@@ -104,7 +97,7 @@ Tu tarea es analizar cada noticia e identificar los artículos de noticias que h
     - Seguridad
     - Entretenimiento
 
-Finalmente, responde únicamente con un JSON que tenga el siguiente formato de respuesta: 
+Finalmente, responde únicamente con un JSON que tenga el siguiente formato de respuesta:
 [
     {
     “id”, <id autoincremental de evento>,
@@ -121,7 +114,8 @@ Datos: %s"""
     )
     events_json = r.text[8:-4]
     with open("events.json", "w") as f:
-        f.write(json.dumps(events_json))
+        f.write(events_json)
+    events_json = json.loads(events_json)
 
 
 # Generate events content
@@ -143,7 +137,7 @@ for i, e in enumerate(events_json):
         key_idx += 1
     r = gemini.models.generate_content(
         model=GEMINI_MODEL,
-        contents="""Te voy a dar en formato JSON los bullet points extraídos de varios artículos que tratan sobre un mismo hecho. Quiero que los unas en un solo resumen de máximo 10 bullet points.
+        contents="""Te voy a dar en formato JSON los bullet points extraídos de varios artículos que tratan sobre un mismo hecho. Quiero que los unas en un solo resumen de máximo 3 bullet points.
 
 Finalmente, responde únicamente con un JSON que tenga el siguiente formato de respuesta: ["<bullet point>", ...]
 
@@ -156,6 +150,13 @@ Datos: %s"""
     events_json[i]["sources"] = [
         get_article_by_id(article_id)["url"] for article_id in e["articles"]
     ]
+    events_json[i]["image"] = None
+    for article_id in e["articles"]:
+        img = article = get_article_by_id(article_id)["image"]
+        if img:
+            events_json[i]["image"] = img
+            break
+
 
 with open("events.json", "w") as f:
     f.write(json.dumps(events_json))
