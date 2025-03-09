@@ -418,7 +418,7 @@ export const posts = [
         "sources": [
             "https://www.infobae.com/deportes/2025/03/08/un-nuevo-interesado-en-franco-colapinto-el-equipo-de-formula-1-que-lo-tiene-en-la-mira-para-2026-si-no-es-titular-en-alpine"
         ],
-        "image": "https://www.infobae.com/resizer/v2/U3XDRB7FQZHFHPY5P6YDKYLJGU.jpg?auth=a5669d49b15b98bb8080ea33e055c87ec38b134ee5f242c6dfb428ba88fac710&smart=true&width=350&height=197&quality=85"
+        "image": "https://fotos.perfil.com/2024/07/01/trim/1280/720/franco-colapinto-f1-1828360.jpg"
     },
     {
         "id": 19,
