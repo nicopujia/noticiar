@@ -321,7 +321,7 @@ export const posts = [
         "sources": [
             "https://www.clarin.com/sociedad/impactantes-videos-inundaciones-tucuman-alerta-noa-tormentas_0_9Lzb63jE1N.html"
         ],
-        "image": null
+        "image": "https://imgs.search.brave.com/KyjldQahxkU4p6yrHloFMoojb3mxkCZPSwKK0yIp5HE/rs:fit:860:0:0:0/g:ce/aHR0cHM6Ly93d3cu/aW5mb2NhbXBvLmNv/bS5hci93cC1jb250/ZW50L3VwbG9hZHMv/MjAyMC8wMi9jbGlt/YS10dWN1bWFuLWlu/dW5kYWNpb25lcy1p/bmZvY2FtcG8uanBn"
     },
     {
         "id": 14,
