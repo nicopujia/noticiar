@@ -22,11 +22,14 @@ const categories = [
 
 export default function Preferences() {
   const [selected, setSelected] = useState([])
+  const [garpo, setGarpo] = useState(true)
   const router = useRouter()
+
 
   useEffect(() => {
     const storedPreferences = JSON.parse(localStorage.getItem("preferences")) || []
     setSelected(storedPreferences)
+    setGarpo(checkGarpo());
   }, [])
 
   const toggleCategory = (category) => {
@@ -46,7 +49,7 @@ export default function Preferences() {
     if (checkGarpo()) {
       router.push('/')
     } else {
-      window.location.href = 'https://mpago.la/12iE8yT'
+      window.location.href = 'https://mpago.la/1okuuVz'
     }
   }
 
@@ -55,7 +58,9 @@ export default function Preferences() {
   return (
     <div className="min-h-screen flex items-center justify-center bg-black text-white p-4">
       <div className="w-full max-w-lg">
-        <h1 className="text-2xl font-bold mb-6 text-center">Seleccioná tus preferencias</h1>
+        <h1 className="text-2xl font-bold mb-4 text-center">Notici.ar</h1>
+        <h2 className="text-gray-400 italic font-serif text-center">Las noticias del día <span className="font-bold">para vos</span> en <span className="font-bold">2 minutos</span>.</h2>
+        <p className="mt-4 mb-1">Seleccioná tus preferencias:</p>
         <div className="grid grid-cols-2 gap-3">
           {categories.map((category) => (
             <button
@@ -93,6 +98,7 @@ export default function Preferences() {
         >
           Guardar
         </button>
+        {!garpo && <p className="text-center mt-2 text-sm text-gray-600">AR$1000 / mes</p>}
       </div>
     </div>
   )
