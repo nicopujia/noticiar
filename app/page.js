@@ -9,7 +9,7 @@ export default function Home() {
     // <SessionWrapper requireAuth={true}>    
 
     <PreferenceGuard>
-      <main className="h-screen w-full bg-black text-white overflow-hidden pt-14">
+      <main className="h-screen w-full bg-black text-white overflow-hidden pt-0">
         <TikTokFeed posts={posts} />
       </main>
     </PreferenceGuard>

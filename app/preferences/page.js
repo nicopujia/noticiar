@@ -4,21 +4,20 @@ import { useState, useEffect } from "react"
 import { useRouter } from "next/navigation"
 
 const categories = [
-    "Política",
-    "Economía",
-    "Sociedad",
-    "Ciencia",
-    "Tecnología",
-    "Deportes",
-    "Medioambiente",
-    "Cultura",
-    "Internacional",
-    "Conflictos",
-    "Salud",
-    "Seguridad",
-    "Entretenimiento"
-  ];
-  
+  "Política",
+  "Economía",
+  "Sociedad",
+  "Ciencia",
+  "Tecnología",
+  "Deportes",
+  "Medioambiente",
+  "Cultura",
+  "Internacional",
+  "Conflictos",
+  "Salud",
+  "Seguridad",
+  "Entretenimiento"
+];
 
 export default function Preferences() {
   const [selected, setSelected] = useState([])
@@ -51,13 +50,13 @@ export default function Preferences() {
   return (
     <div className="min-h-screen flex items-center justify-center bg-black text-white p-4">
       <div className="w-full max-w-lg">
-        <h1 className="text-3xl font-bold mb-6 text-center">Select Your Preferences</h1>
-        <div className="grid grid-cols-2 gap-4">
-          {categories.map((category, index) => (
+        <h1 className="text-2xl font-bold mb-6 text-center">Select Your Preferences</h1>
+        <div className="grid grid-cols-2 gap-3">
+          {categories.map((category) => (
             <button
               key={category}
               onClick={() => toggleCategory(category)}
-              className={`p-4 text-sm border-2 rounded-lg transition ${
+              className={`p-3 text-xs border-2 rounded-lg transition ${
                 selected.includes(category)
                   ? "bg-white text-black border-white"
                   : "border-gray-600 text-white"
@@ -69,7 +68,7 @@ export default function Preferences() {
           {/* Botón Select All */}
           <button
             onClick={selectAll}
-            className={`p-4 text-sm border-2 rounded-lg transition ${
+            className={`p-3 text-xs border-2 rounded-lg transition ${
               isAllSelected
                 ? "bg-gray-500 text-gray-300 border-gray-500"
                 : "bg-gray-700 text-gray-200 border-gray-700"
@@ -81,7 +80,7 @@ export default function Preferences() {
         <button
           onClick={savePreferences}
           disabled={selected.length === 0}
-          className={`mt-6 w-full p-3 text-center rounded-lg font-bold ${
+          className={`mt-6 w-full p-2 text-center rounded-lg font-bold ${
             selected.length === 0
               ? "bg-gray-600 cursor-not-allowed"
               : "bg-white text-black hover:bg-gray-200"
