@@ -13,7 +13,7 @@ export default function Header() {
     <header className="fixed top-0 left-0 right-0 z-50 bg-zinc-900 shadow-md">
       <div className="container mx-auto px-4 h-14 flex items-center justify-between">
         <Link href="/" className="text-xl font-bold">
-          TikTok Clone
+          noticiAR
         </Link>
 
         <div>
