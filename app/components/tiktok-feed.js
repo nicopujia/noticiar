@@ -73,13 +73,13 @@ export default function TikTokFeed({ posts }) {
 
       {showNoPreferencesMessage && (
         <div className="snap-start h-screen flex items-center justify-center bg-opacity-80 bg-black text-white p-6 rounded-xl text-center z-20 animate__animated animate__fadeIn">
-          <p className="text-2xl">Hoy no hay noticias de tu interés. Ya estás al día. Nos vemos mañana 👋</p>
+          <p className="text-2xl">Hoy no hay noticias de tu interés. Nos vemos mañana.</p>
         </div>
       )}
 
       {!showNoPreferencesMessage && filteredPosts.length > 0 && (
         <div className="snap-start h-screen flex items-center justify-center bg-opacity-80 bg-black text-white p-6 rounded-xl text-center z-20 animate__animated animate__fadeIn">
-          <p className="text-2xl">✅ Ya estás al día.</p>
+          <p className="text-2xl">Ya estás al día.</p>
         </div>
       )}
 
