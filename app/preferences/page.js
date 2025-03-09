@@ -1,7 +1,7 @@
 "use client"
 
-import { useState, useEffect } from "react"
-import { useRouter } from "next/navigation"
+import { useRouter } from "next/navigation";
+import { useEffect, useState } from "react";
 
 const categories = [
   "Política",
@@ -50,7 +50,7 @@ export default function Preferences() {
   return (
     <div className="min-h-screen flex items-center justify-center bg-black text-white p-4">
       <div className="w-full max-w-lg">
-        <h1 className="text-2xl font-bold mb-6 text-center">Select Your Preferences</h1>
+        <h1 className="text-2xl font-bold mb-6 text-center">Seleccioná tus preferencias</h1>
         <div className="grid grid-cols-2 gap-3">
           {categories.map((category) => (
             <button
@@ -74,7 +74,7 @@ export default function Preferences() {
                 : "bg-gray-700 text-gray-200 border-gray-700"
             }`}
           >
-            {isAllSelected ? "Deselect All" : "Select All"}
+            {isAllSelected ? "Deseleccionar todo" : "Seleccionar todo"}
           </button>
         </div>
         <button
@@ -86,7 +86,7 @@ export default function Preferences() {
               : "bg-white text-black hover:bg-gray-200"
           }`}
         >
-          Save Preferences
+          Guardar
         </button>
       </div>
     </div>
