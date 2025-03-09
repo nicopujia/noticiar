@@ -1,10 +1,9 @@
 //no use
 "use client"
 
-import { useSession } from "next-auth/react"
+import { signOut, useSession } from "next-auth/react"
 import Image from "next/image"
-import { Button } from "@/components/ui/button"
-import { signOut } from "next-auth/react"
+import { Button } from "../components/ui/botton"
 
 export default function ProfileContent() {
   const { data: session } = useSession()
