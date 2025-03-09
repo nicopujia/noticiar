@@ -6,17 +6,10 @@ import requests
 from bs4 import BeautifulSoup
 from dotenv import dotenv_values
 from google import genai
-from google.genai import types
-
-# from supabase import create_client
 
 env = dotenv_values()
 GEMINI_MODEL = env["GEMINI_MODEL"]
 GEMINI_KEYS = env["GEMINI_KEYS"].split(",")
-# SUPABASE_URL = env["SUPABASE_URL"]
-# SUPABASE_KEY = env["SUPABASE_KEY"]
-
-# supabase = create_client(SUPABASE_URL, SUPABASE_KEY)
 
 # Scrape articles
 if Path("articles.json").exists():
