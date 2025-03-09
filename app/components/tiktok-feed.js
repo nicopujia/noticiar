@@ -32,7 +32,7 @@ export default function TikTokFeed({ posts }) {
       timeoutRef.current = setTimeout(() => {
         setShowHint(true)
         setTimeout(() => setShowHint(false), 1000) // Mostrar animación durante 1 segundo
-      }, 2000) // 2 segundos de inactividad
+      }, 3000) // 2 segundos de inactividad
     }
 
     const handleScroll = () => {
