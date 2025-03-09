@@ -5,7 +5,7 @@ export default function TikTokItem({ post, index, onClick }) {
 
   return (
     <div
-      className="h-screen w-full snap-start flex items-center justify-center relative cursor-pointer"
+      className="h-screen w-full snap-always snap-center flex items-center justify-center relative cursor-pointer"
       onClick={onClick}
       style={{
         backgroundImage: `url(${post.image})`,

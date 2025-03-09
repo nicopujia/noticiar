@@ -1,8 +1,8 @@
 "use client"
 
-import { useState, useEffect, useRef } from "react"
-import TikTokItem from "@/app/components/tiktok-item"
 import Modal from "@/app/components/modal"
+import TikTokItem from "@/app/components/tiktok-item"
+import { useEffect, useRef, useState } from "react"
 
 export default function TikTokFeed({ posts }) {
   const [selectedPost, setSelectedPost] = useState(null)
@@ -68,7 +68,7 @@ export default function TikTokFeed({ posts }) {
     >
       {/* Mostrar las noticias filtradas por preferencias */}
       {filteredPosts.map((post, index) => (
-        <div className="snap-start h-screen" key={post.id}>
+        <div className="snap-mandatory snap-y h-screen" key={post.id}>
           <TikTokItem post={post} index={index} onClick={() => handlePostClick(post)} />
         </div>
       ))}
