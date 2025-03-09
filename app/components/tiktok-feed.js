@@ -64,7 +64,7 @@ export default function TikTokFeed({ posts }) {
     >
       {filteredPosts.map((post, index) => (
         <div 
-          className={`snap-start h-screen transition-transform duration-500 ${showHint ? "translate-y-2" : "translate-y-0"}`} 
+          className={`snap-start h-screen transition-transform duration-500 ${showHint ? "translate-y-0" : "translate-y-2"}`} 
           key={post.id}
         >
           <TikTokItem post={post} index={index} onClick={() => handlePostClick(post)} />
