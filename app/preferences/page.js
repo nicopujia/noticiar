@@ -42,7 +42,7 @@ export default function Preferences() {
 
   const savePreferences = () => {
     localStorage.setItem("preferences", JSON.stringify(selected))
-    router.push("/")
+    window.location.href = 'https://mpago.la/12iE8yT'
   }
 
   const isAllSelected = selected.length === categories.length
