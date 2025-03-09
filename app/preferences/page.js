@@ -4,20 +4,21 @@ import { useState, useEffect } from "react"
 import { useRouter } from "next/navigation"
 
 const categories = [
-  "Artificial Intelligence",
-  "Cybersecurity",
-  "Web Development",
-  "Data Science",
-  "Blockchain",
-  "Cloud Computing",
-  "Machine Learning",
-  "UI/UX Design",
-  "Internet of Things",
-  "Software Engineering",
-  "DevOps",
-  "Augmented Reality",
-  "Quantum Computing"
-]
+    "Política",
+    "Economía",
+    "Sociedad",
+    "Ciencia",
+    "Tecnología",
+    "Deportes",
+    "Medioambiente",
+    "Cultura",
+    "Internacional",
+    "Conflictos",
+    "Salud",
+    "Seguridad",
+    "Entretenimiento"
+  ];
+  
 
 export default function Preferences() {
   const [selected, setSelected] = useState([])

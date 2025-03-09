@@ -14,4 +14,3 @@ export default function TikTokItem({ post, index, onClick }) {
     </div>
   )
 }
-
