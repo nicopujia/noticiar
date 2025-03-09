@@ -2,6 +2,7 @@
 
 import { useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
+import { checkGarpo } from "../lib/utils";
 
 const categories = [
   "Política",
@@ -42,7 +43,11 @@ export default function Preferences() {
 
   const savePreferences = () => {
     localStorage.setItem("preferences", JSON.stringify(selected))
-    window.location.href = 'https://mpago.la/12iE8yT'
+    if (checkGarpo()) {
+      router.push('/')
+    } else {
+      window.location.href = 'https://mpago.la/12iE8yT'
+    }
   }
 
   const isAllSelected = selected.length === categories.length
