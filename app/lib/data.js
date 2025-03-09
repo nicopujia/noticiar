@@ -34,23 +34,9 @@ export const posts = [
             "Se est\u00e1n llevando a cabo esfuerzos de rescate, asistencia a damnificados y se coordina la reconstrucci\u00f3n con ayuda del gobierno nacional y provincial."
         ],
         "sources": [
-            "https://www.clarin.com/sociedad/dia-despues-temporal-bahia-blanca-angustia-gente-recien-empieza-ahora-viene-peor_0_qILMiKCUVj.html",
             "https://www.clarin.com/sociedad/bahia-blanca-primera-noche-luz-despues-desastre-drama-perdieron-casas-lamento-saqueos_0_RlNxNHwuMQ.html",
-            "https://www.clarin.com/sociedad/temporal-bahia-blanca-vivo-ciudad-aguas-imagenes-dia-despues-reflejan-dolor-impotencia_0_EFL6PpETr9.html",
-            "https://www.lanacion.com.ar/sociedad/inundacion-en-bahia-blanca-advierten-que-se-necesitaran-obras-de-infraestructura-para-hacer-frente-nid08032025",
             "https://www.lanacion.com.ar/sociedad/que-nos-declaren-zona-de-desastre-las-millonarias-perdidas-en-bahia-blanca-que-nadie-se-anima-a-nid08032025",
-            "https://www.lanacion.com.ar/sociedad/temporal-en-bahia-blanca-confirman-12-muertos-y-la-falta-de-luz-impide-corroborar-la-cifra-de-nid08032025",
-            "https://www.lanacion.com.ar/sociedad/buscan-a-dos-ninas-de-uno-y-cinco-anos-que-desaparecieron-durante-el-temporal-en-bahia-blanca-nid08032025",
-            "https://www.lanacion.com.ar/sociedad/alerta-por-tormentas-hoy-en-vivo-temporal-en-bahia-blanca-y-como-sigue-el-tiempo-en-el-amba-nid08032025",
-            "https://www.lanacion.com.ar/sociedad/bahia-blanca-el-dia-despues-de-la-inundacion-el-agua-bajo-y-quedo-a-la-vista-el-desastre-nid08032025",
-            "https://www.pagina12.com.ar/809347-los-testimonios-de-la-tragedia",
-            "https://www.pagina12.com.ar/809359-aumento-a-13-la-cifra-de-muertos-por-el-temporal-en-bahia-bl",
-            "https://www.pagina12.com.ar/809327-un-estudio-del-conicet-de-2012-alertaba-sobre-una-posible-in",
-            "https://www.pagina12.com.ar/809254-temporal-en-bahia-blanca-kicillof-bullrich-y-petri-ya-estan-",
-            "https://www.pagina12.com.ar/809260-temporal-en-bahia-blanca-el-dia-despues",
             "https://www.pagina12.com.ar/809205-un-diluvio-tragico-inundo-a-bahia-blanca",
-            "https://www.infobae.com/?noredirect/sociedad/policiales/2025/03/08/buscan-a-dos-hermanas-de-1-y-5-anos-desaparecidas-durante-el-temporal-de-bahia-blanca",
-            "https://www.infobae.com/?noredirect/sociedad/2025/03/08/tragico-temporal-en-bahia-blanca-en-vivo-las-ultimas-noticias-minuto-a-minuto",
             "https://www.infobae.com/?noredirect/sociedad/2025/03/08/el-dia-despues-del-desastre-el-calvario-de-los-habitantes-de-bahia-blanca-que-amanecio-destrozada",
             "https://www.cronista.com/economia-politica/temporal-en-bahia-blanca-el-gobierno-bonaerense-confirmo-al-menos-12-muertos-mientras-siguen-las-tareas-de-rescate"
         ],
