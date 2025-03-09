@@ -1,7 +1,13 @@
 "use client";
 
-import { X } from "lucide-react";
+import { X, Link } from "lucide-react";
 import { useEffect } from "react";
+
+// Function to extract the domain from the URL
+const getDomainName = (url) => {
+  const domain = new URL(url).hostname;
+  return domain.replace('www.', '');
+};
 
 export default function Modal({ post, onClose }) {
   // Close modal when Escape key is pressed
@@ -52,14 +58,15 @@ export default function Modal({ post, onClose }) {
         <footer className="text-gray-300 text-xs mt-4">
           <p>Fuentes:</p>
           {post.sources.map((source, index) => (
-            <div key={index} className={`mb-1`}>
+            <div key={index} className="mb-1 flex items-center gap-2">
+              <Link size={16} className="text-blue-300" />
               <a
                 href={source}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="text-blue-300 hover:underline"
               >
-                {source}
+                {getDomainName(source)}
               </a>
             </div>
           ))}
@@ -68,3 +75,4 @@ export default function Modal({ post, onClose }) {
     </div>
   );
 }
+
