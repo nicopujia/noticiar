@@ -25,6 +25,8 @@ if Path("articles.json").exists():
 else:
     articles_json = {}
     article_id = 1
+    key_idx = 0
+    gemini_requests_count = 1
     for news_site in (
         "clarin",
         "la-nacion",
@@ -49,6 +51,23 @@ else:
                 img = img.attrs["src"]
                 if news_site == "cronista":
                     img = img[24:]
+            content = [li.text for li in soup.select("div.prose ul > li")]
+            if not content:
+                if gemini_requests_count % 15 == 0:
+                    key_idx += 1
+                r = genai.Client(api_key=GEMINI_KEYS[key_idx]).models.generate_content(
+                    model=GEMINI_MODEL,
+                    contents="""Extrae los puntos más importantes del siguiente texto en 5 a 10 bullet points concisos.
+Finalmente, responde únicamente con un JSON que tenga el siguiente formato de respuesta: ["<bullet point>", ...]
+
+No incluyas nada más de texto que el JSON.
+
+Texto:
+%s"""
+                    % "\n".join([p.text for p in soup.select(".prose p")]),
+                )
+                content = json.loads(r.text[8:-4])
+                gemini_requests_count += 1
             article = {
                 "id": article_id,
                 "url": soup.find("span", string="Ver nota completa").parent.attrs[
@@ -57,7 +76,7 @@ else:
                 "title": a.text,
                 "description": desc,
                 "image": img,
-                "content": [li.text for li in soup.select("div.prose ul > li")],
+                "content": content,
             }
             articles_json[news_site].append(article)
             article_id += 1
