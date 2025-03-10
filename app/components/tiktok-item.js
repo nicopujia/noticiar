@@ -1,23 +1,103 @@
 "use client"
 
-export default function TikTokItem({ post, index, onClick }) {
+import { Link } from "lucide-react"
+import { useEffect, useState } from "react"
+
+export default function TikTokItem({ post, index, onClick, isExpanded, onSourcesClick, showJumpAnimation }) {
   const isEven = index % 2 === 0
+  const [visibleBullets, setVisibleBullets] = useState([])
+  // Remove this line:
+  // const [showJumpAnimation, setShowJumpAnimation] = useState(false)
+
+  // Remove this entire useEffect:
+  // useEffect(() => {
+  //   if (showJumpAnimation) {
+  //     const interval = setInterval(() => {
+  //       setShowJumpAnimation(prev => !prev);
+  //     }, 800);
+  //
+  //     return () => clearInterval(interval);
+  //   }
+  // }, [showJumpAnimation]);
+
+  useEffect(() => {
+    if (isExpanded) {
+      // Animate each bullet point sequentially
+      const bulletAnimations = post.contents.map((_, bulletIndex) => {
+        return setTimeout(
+          () => {
+            setVisibleBullets((prev) => [...prev, bulletIndex])
+          },
+          200 * (bulletIndex + 1),
+        )
+      })
+
+      return () => {
+        bulletAnimations.forEach((timeout) => clearTimeout(timeout))
+      }
+    } else {
+      // Reset animations when collapsed
+      setVisibleBullets([])
+    }
+  }, [isExpanded, post.contents])
 
   return (
     <div
-      className="h-screen w-full snap-always snap-center flex items-center justify-center relative cursor-pointer"
+      className={`h-screen w-full snap-always snap-center flex items-center justify-center relative cursor-pointer ${showJumpAnimation ? "animate-jump-subtle" : ""}`}
       onClick={onClick}
       style={{
         backgroundImage: `url(${post.image})`,
-        backgroundRepeat: 'no-repeat',
-        backgroundSize: 'cover',
-
+        backgroundRepeat: "no-repeat",
+        backgroundSize: "cover",
       }}
     >
       <div className="w-full h-full absolute bg-black/80" />
-      <div className={`absolute max-w-[80%] ${isEven ? "left-8 text-left" : "right-8 text-right"}`} >
+
+      {/* Title section - moves completely out of view when expanded */}
+      <div
+        className={`absolute max-w-[80%] transition-all duration-500 ${
+          isEven ? "left-8 text-left" : "right-8 text-right"
+        } ${isExpanded ? "-top-20 opacity-0" : "top-1/2 -translate-y-1/2 opacity-100"}`}
+      >
         <h2 className="text-4xl font-bold">{post.title}</h2>
       </div>
+
+      {/* Content section - only visible when expanded */}
+      {isExpanded && (
+        <div className="absolute top-8 left-0 w-full h-[calc(100%-4rem)] px-8 overflow-y-auto">
+          {/* Title at the top of expanded content */}
+          <h2 className="text-3xl font-bold mb-8 transform transition-all duration-500 translate-x-0 opacity-100">
+            {post.title}
+          </h2>
+
+          {/* Animated bullet points */}
+          <ul className="text-gray-200 ms-4 flex flex-col gap-4 font-light">
+            {post.contents.map((bulletPoint, index) => (
+              <li
+                className={`list-disc transform transition-all duration-500 ${
+                  visibleBullets.includes(index) ? "translate-x-0 opacity-100" : "-translate-x-20 opacity-0"
+                }`}
+                key={index}
+              >
+                {bulletPoint}
+              </li>
+            ))}
+          </ul>
+
+          {/* Sources button */}
+          <div
+            className={`mt-8 transform transition-all duration-500 delay-500 ${
+              visibleBullets.length === post.contents.length ? "translate-x-0 opacity-100" : "-translate-x-20 opacity-0"
+            }`}
+          >
+            <button onClick={onSourcesClick} className="flex items-center gap-2 text-blue-300 hover:text-blue-200">
+              <Link size={18} />
+              <span className="font-bold">Fuentes</span>
+            </button>
+          </div>
+        </div>
+      )}
     </div>
   )
 }
+
