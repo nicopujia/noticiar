@@ -64,17 +64,17 @@ export default function TikTokItem({ post, index, onClick, isExpanded, onSources
 
       {/* Content section - only visible when expanded */}
       {isExpanded && (
-        <div className="absolute top-8 left-0 w-full h-[calc(100%-4rem)] px-8 overflow-y-auto">
+        <div className="absolute top-8 left-0 w-full h-[calc(100%-4rem)] px-4 md:px-8 overflow-y-auto pb-20">
           {/* Title at the top of expanded content */}
-          <h2 className="text-3xl font-bold mb-8 transform transition-all duration-500 translate-x-0 opacity-100">
+          <h2 className="text-2xl md:text-3xl font-bold mb-4 md:mb-8 transform transition-all duration-500 translate-x-0 opacity-100">
             {post.title}
           </h2>
 
           {/* Animated bullet points */}
-          <ul className="text-gray-200 ms-4 flex flex-col gap-4 font-light">
+          <ul className="text-gray-200 ms-4 flex flex-col gap-2 md:gap-4 font-light">
             {post.contents.map((bulletPoint, index) => (
               <li
-                className={`list-disc transform transition-all duration-500 ${
+                className={`list-disc text-sm md:text-base transform transition-all duration-500 ${
                   visibleBullets.includes(index) ? "translate-x-0 opacity-100" : "-translate-x-20 opacity-0"
                 }`}
                 key={index}
@@ -84,13 +84,16 @@ export default function TikTokItem({ post, index, onClick, isExpanded, onSources
             ))}
           </ul>
 
-          {/* Sources button */}
+          {/* Sources button - fixed at bottom on mobile */}
           <div
-            className={`mt-8 transform transition-all duration-500 delay-500 ${
+            className={`fixed bottom-4 left-0 w-full px-4 md:px-8 md:static md:mt-8 transform transition-all duration-500 delay-500 ${
               visibleBullets.length === post.contents.length ? "translate-x-0 opacity-100" : "-translate-x-20 opacity-0"
             }`}
           >
-            <button onClick={onSourcesClick} className="flex items-center gap-2 text-blue-300 hover:text-blue-200">
+            <button
+              onClick={onSourcesClick}
+              className="flex items-center gap-2 text-blue-300 hover:text-blue-200 bg-black/70 md:bg-transparent py-2 px-4 md:p-0 rounded-full md:rounded-none"
+            >
               <Link size={18} />
               <span className="font-bold">Fuentes</span>
             </button>
