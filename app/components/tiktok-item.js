@@ -103,10 +103,10 @@ export default function TikTokItem({
           >
             <button
               onClick={onSourcesClick}
-              className="flex items-center gap-2 text-blue-300 hover:text-blue-200 bg-black/70 md:bg-transparent py-2 px-4 md:p-0 rounded-full md:rounded-none"
+              className="flex items-center gap-2 text-blue-400 hover:text-blue-300 bg-blue-600/20 hover:bg-blue-600/30 border border-blue-500/30 hover:border-blue-400/50 py-2.5 px-5 rounded-full transition-all duration-200 backdrop-blur-sm"
             >
               <Link size={18} />
-              <span className="font-bold">Fuentes</span>
+              <span className="font-semibold">Fuentes</span>
             </button>
           </div>
         </div>

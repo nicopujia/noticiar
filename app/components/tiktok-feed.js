@@ -1,107 +1,114 @@
-"use client"
+"use client";
 
-import "@/app/styles/animations.css"
-import SourcesModal from "@/app/components/modal"
-import TikTokItem from "@/app/components/tiktok-item"
-import { useEffect, useRef, useState } from "react"
+import "@/app/styles/animations.css";
+import SourcesDialog from "@/app/components/sources-dialog";
+import TikTokItem from "@/app/components/tiktok-item";
+import { useEffect, useRef, useState } from "react";
 
 export default function TikTokFeed({ posts }) {
-  const [selectedPost, setSelectedPost] = useState(null)
-  const [isSourcesModalOpen, setIsSourcesModalOpen] = useState(false)
-  const [filteredPosts, setFilteredPosts] = useState([])
-  const [showNoPreferencesMessage, setShowNoPreferencesMessage] = useState(false)
-  const [showScrollHint, setShowScrollHint] = useState(false)
-  const [showClickHint, setShowClickHint] = useState(false)
-  const [hasScrolled, setHasScrolled] = useState(false)
-  const [hasClicked, setHasClicked] = useState(false)
-  const [expandedPostId, setExpandedPostId] = useState(null)
-  const feedRef = useRef(null)
-  const scrollHintTimeoutRef = useRef(null)
-  const clickHintTimeoutRef = useRef(null)
+  const [selectedPost, setSelectedPost] = useState(null);
+  const [isSourcesModalOpen, setIsSourcesModalOpen] = useState(false);
+  const [filteredPosts, setFilteredPosts] = useState([]);
+  const [showNoPreferencesMessage, setShowNoPreferencesMessage] =
+    useState(false);
+  const [showScrollHint, setShowScrollHint] = useState(false);
+  const [showClickHint, setShowClickHint] = useState(false);
+  const [hasScrolled, setHasScrolled] = useState(false);
+  const [hasClicked, setHasClicked] = useState(false);
+  const [expandedPostId, setExpandedPostId] = useState(null);
+  const feedRef = useRef(null);
+  const scrollHintTimeoutRef = useRef(null);
+  const clickHintTimeoutRef = useRef(null);
 
   useEffect(() => {
-    const preferences = JSON.parse(localStorage.getItem("preferences")) || []
+    const preferences = JSON.parse(localStorage.getItem("preferences")) || [];
     const filtered = posts.filter((post) => {
-      return post.category.some((category) => preferences.includes(category))
-    })
+      return post.category.some((category) => preferences.includes(category));
+    });
 
     if (filtered.length === 0 && preferences.length > 0) {
-      setShowNoPreferencesMessage(true)
+      setShowNoPreferencesMessage(true);
     }
 
-    setFilteredPosts(filtered)
-  }, [posts])
+    setFilteredPosts(filtered);
+  }, [posts]);
 
   useEffect(() => {
     // First-time scroll hint animation
     if (!hasScrolled && filteredPosts.length > 0) {
       scrollHintTimeoutRef.current = setTimeout(() => {
-        setShowScrollHint(true)
+        setShowScrollHint(true);
         setTimeout(() => {
-          setShowScrollHint(false)
+          setShowScrollHint(false);
 
           // After scroll hint disappears, set up click hint timer
           if (!hasClicked) {
             clickHintTimeoutRef.current = setTimeout(() => {
-              setShowClickHint(true)
-              setTimeout(() => setShowClickHint(false), 2000)
-            }, 5000)
+              setShowClickHint(true);
+              setTimeout(() => setShowClickHint(false), 2000);
+            }, 5000);
           }
-        }, 2000)
-      }, 5000)
+        }, 2000);
+      }, 5000);
     }
 
     const handleScroll = () => {
-      setHasScrolled(true)
-      setShowScrollHint(false)
-      setExpandedPostId(null) // Close expanded content when scrolling
-      clearTimeout(scrollHintTimeoutRef.current)
-      clearTimeout(clickHintTimeoutRef.current)
+      setHasScrolled(true);
+      setShowScrollHint(false);
+      setExpandedPostId(null); // Close expanded content when scrolling
+      clearTimeout(scrollHintTimeoutRef.current);
+      clearTimeout(clickHintTimeoutRef.current);
 
       // Reset click hint timer when scrolling
       if (!hasClicked) {
-        clearTimeout(clickHintTimeoutRef.current)
+        clearTimeout(clickHintTimeoutRef.current);
         clickHintTimeoutRef.current = setTimeout(() => {
-          setShowClickHint(true)
-          setTimeout(() => setShowClickHint(false), 2000)
-        }, 5000)
+          setShowClickHint(true);
+          setTimeout(() => setShowClickHint(false), 2000);
+        }, 5000);
       }
-    }
+    };
 
-    feedRef.current?.addEventListener("scroll", handleScroll)
+    feedRef.current?.addEventListener("scroll", handleScroll);
 
     return () => {
-      clearTimeout(scrollHintTimeoutRef.current)
-      clearTimeout(clickHintTimeoutRef.current)
-      feedRef.current?.removeEventListener("scroll", handleScroll)
-    }
-  }, [hasScrolled, hasClicked, filteredPosts.length])
+      clearTimeout(scrollHintTimeoutRef.current);
+      clearTimeout(clickHintTimeoutRef.current);
+      feedRef.current?.removeEventListener("scroll", handleScroll);
+    };
+  }, [hasScrolled, hasClicked, filteredPosts.length]);
 
   const handlePostClick = (post) => {
-    setHasClicked(true)
-    setShowClickHint(false)
+    setHasClicked(true);
+    setShowClickHint(false);
 
     if (expandedPostId === post.id) {
       // If already expanded, collapse it
-      setExpandedPostId(null)
+      setExpandedPostId(null);
     } else {
       // Expand this post
-      setExpandedPostId(post.id)
+      setExpandedPostId(post.id);
     }
-  }
+  };
 
   const handleSourcesClick = (post, e) => {
-    e.stopPropagation()
-    setSelectedPost(post)
-    setIsSourcesModalOpen(true)
-  }
+    e.stopPropagation();
+    setSelectedPost(post);
+    setIsSourcesModalOpen(true);
+  };
 
-  const handleCloseModal = () => {
-    setIsSourcesModalOpen(false)
-  }
+  const handleOpenChange = (open) => {
+    setIsSourcesModalOpen(open);
+    if (!open) {
+      setSelectedPost(null);
+    }
+  };
 
   return (
-    <div className="h-full w-full bg-black text-white overflow-y-scroll snap-y snap-mandatory" ref={feedRef}>
+    <div
+      className="h-full w-full bg-black text-white overflow-y-scroll snap-y snap-mandatory"
+      ref={feedRef}
+    >
       {filteredPosts.map((post, index) => (
         <div className="snap-start h-screen relative" key={post.id}>
           <TikTokItem
@@ -117,7 +124,9 @@ export default function TikTokFeed({ posts }) {
 
       {showNoPreferencesMessage && (
         <div className="snap-start h-screen flex items-center justify-center bg-opacity-80 bg-black text-white p-6 rounded-xl text-center z-20 animate__animated animate__fadeIn">
-          <p className="text-2xl">Hoy no hay noticias de tu interés. Nos vemos mañana.</p>
+          <p className="text-2xl">
+            Hoy no hay noticias de tu interés. Nos vemos mañana.
+          </p>
         </div>
       )}
 
@@ -137,8 +146,11 @@ export default function TikTokFeed({ posts }) {
         </div>
       )}
 
-      {isSourcesModalOpen && selectedPost && <SourcesModal post={selectedPost} onClose={handleCloseModal} />}
+      <SourcesDialog
+        post={selectedPost}
+        open={isSourcesModalOpen}
+        onOpenChange={handleOpenChange}
+      />
     </div>
-  )
+  );
 }
-
