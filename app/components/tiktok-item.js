@@ -1,11 +1,18 @@
-"use client"
+"use client";
 
-import { Link } from "lucide-react"
-import { useEffect, useState } from "react"
+import { Link } from "lucide-react";
+import { useEffect, useState } from "react";
 
-export default function TikTokItem({ post, index, onClick, isExpanded, onSourcesClick, showJumpAnimation }) {
-  const isEven = index % 2 === 0
-  const [visibleBullets, setVisibleBullets] = useState([])
+export default function TikTokItem({
+  post,
+  index,
+  onClick,
+  isExpanded,
+  onSourcesClick,
+  showJumpAnimation,
+}) {
+  const isEven = index % 2 === 0;
+  const [visibleBullets, setVisibleBullets] = useState([]);
   // Remove this line:
   // const [showJumpAnimation, setShowJumpAnimation] = useState(false)
 
@@ -26,20 +33,20 @@ export default function TikTokItem({ post, index, onClick, isExpanded, onSources
       const bulletAnimations = post.contents.map((_, bulletIndex) => {
         return setTimeout(
           () => {
-            setVisibleBullets((prev) => [...prev, bulletIndex])
+            setVisibleBullets((prev) => [...prev, bulletIndex]);
           },
           200 * (bulletIndex + 1),
-        )
-      })
+        );
+      });
 
       return () => {
-        bulletAnimations.forEach((timeout) => clearTimeout(timeout))
-      }
+        bulletAnimations.forEach((timeout) => clearTimeout(timeout));
+      };
     } else {
       // Reset animations when collapsed
-      setVisibleBullets([])
+      setVisibleBullets([]);
     }
-  }, [isExpanded, post.contents])
+  }, [isExpanded, post.contents]);
 
   return (
     <div
@@ -64,7 +71,7 @@ export default function TikTokItem({ post, index, onClick, isExpanded, onSources
 
       {/* Content section - only visible when expanded */}
       {isExpanded && (
-        <div className="absolute top-8 left-0 w-full h-[calc(100%-4rem)] px-4 md:px-8 overflow-y-auto pb-20">
+        <div className="w-full h-[calc(100%-4rem)] px-4 md:px-8 overflow-y-auto">
           {/* Title at the top of expanded content */}
           <h2 className="text-2xl md:text-3xl font-bold mb-4 md:mb-8 transform transition-all duration-500 translate-x-0 opacity-100">
             {post.title}
@@ -75,7 +82,9 @@ export default function TikTokItem({ post, index, onClick, isExpanded, onSources
             {post.contents.map((bulletPoint, index) => (
               <li
                 className={`list-disc text-sm md:text-base transform transition-all duration-500 ${
-                  visibleBullets.includes(index) ? "translate-x-0 opacity-100" : "-translate-x-20 opacity-0"
+                  visibleBullets.includes(index)
+                    ? "translate-x-0 opacity-100"
+                    : "-translate-x-20 opacity-0"
                 }`}
                 key={index}
               >
@@ -86,8 +95,10 @@ export default function TikTokItem({ post, index, onClick, isExpanded, onSources
 
           {/* Sources button - fixed at bottom on mobile */}
           <div
-            className={`fixed bottom-4 left-0 w-full px-4 md:px-8 md:static md:mt-8 transform transition-all duration-500 delay-500 ${
-              visibleBullets.length === post.contents.length ? "translate-x-0 opacity-100" : "-translate-x-20 opacity-0"
+            className={`absolute bottom-4 left-0 w-full px-4 md:px-8 md:static md:mt-8 transform transition-all duration-500 delay-500 ${
+              visibleBullets.length === post.contents.length
+                ? "translate-x-0 opacity-100"
+                : "-translate-x-20 opacity-0"
             }`}
           >
             <button
@@ -101,6 +112,5 @@ export default function TikTokItem({ post, index, onClick, isExpanded, onSources
         </div>
       )}
     </div>
-  )
+  );
 }
-
