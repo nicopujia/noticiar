@@ -130,8 +130,38 @@ export default function TikTokFeed({ posts }) {
       )}
 
       {!showNoPreferencesMessage && filteredPosts.length > 0 && (
-        <div className="snap-start h-screen flex items-center justify-center bg-opacity-80 bg-black text-white p-6 rounded-xl text-center z-20 animate__animated animate__fadeIn">
-          <p className="text-2xl">Ya estás al día.</p>
+        <div className="snap-start h-screen flex flex-col items-center justify-center bg-black text-white p-6 text-center z-20 relative overflow-hidden">
+          <div className="absolute inset-0 bg-gradient-to-t from-blue-900/30 via-blue-950/15 to-black"></div>
+          <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] bg-blue-500/10 rounded-full blur-3xl"></div>
+          <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-96 h-96 bg-cyan-400/8 rounded-full blur-2xl"></div>
+          <div className="flex flex-col items-center gap-6 animate__animated animate__fadeIn relative z-10">
+            <div className="relative">
+              <div className="w-20 h-20 rounded-full bg-gradient-to-br from-blue-500/20 to-cyan-500/20 flex items-center justify-center backdrop-blur-sm border border-blue-500/30">
+                <svg
+                  className="w-10 h-10 text-blue-400"
+                  fill="none"
+                  stroke="currentColor"
+                  viewBox="0 0 24 24"
+                >
+                  <path
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                    strokeWidth={2.5}
+                    d="M5 13l4 4L19 7"
+                  />
+                </svg>
+              </div>
+              <div className="absolute inset-0 w-20 h-20 rounded-full bg-blue-500/20 animate-ping opacity-20"></div>
+            </div>
+            <div className="space-y-2">
+              <p className="text-3xl font-semibold tracking-tight">
+                Ya estás al día
+              </p>
+              <p className="text-sm text-gray-400 font-light">
+                Has visto todas las noticias de tu interés
+              </p>
+            </div>
+          </div>
         </div>
       )}
 
