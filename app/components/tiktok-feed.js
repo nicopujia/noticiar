@@ -55,7 +55,6 @@ export default function TikTokFeed({ posts }) {
     const handleScroll = () => {
       setHasScrolled(true);
       setShowScrollHint(false);
-      setExpandedPostId(null); // Close expanded content when scrolling
       clearTimeout(scrollHintTimeoutRef.current);
       clearTimeout(clickHintTimeoutRef.current);
 
