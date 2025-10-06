@@ -95,7 +95,7 @@ export default function TikTokItem({
 
           {/* Sources button - fixed at bottom on mobile */}
           <div
-            className={`absolute bottom-4 left-4 md:static md:mt-8 transform transition-all duration-500 delay-500 ${
+            className={`absolute z-50 bottom-4 left-4 md:static md:mt-8 transform transition-all duration-500 delay-500 ${
               visibleBullets.length === post.contents.length
                 ? "translate-x-0 opacity-100"
                 : "-translate-x-20 opacity-0"
