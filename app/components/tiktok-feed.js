@@ -134,9 +134,9 @@ export default function TikTokFeed({ posts }) {
 
       {!showNoPreferencesMessage && filteredPosts.length > 0 && (
         <div className="snap-start h-screen flex flex-col items-center justify-center bg-black text-white p-6 text-center z-20 relative overflow-hidden">
-          <div className="absolute inset-0 bg-gradient-to-t from-blue-900/30 via-blue-950/15 to-black"></div>
-          <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] bg-blue-500/10 rounded-full blur-3xl"></div>
-          <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-96 h-96 bg-cyan-400/8 rounded-full blur-2xl"></div>
+          <div className="absolute inset-0 bg-gradient-to-t from-blue-900/20 via-blue-950/10 to-black"></div>
+          <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] bg-blue-500/6 rounded-full blur-3xl"></div>
+          <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-96 h-96 bg-cyan-400/5 rounded-full blur-2xl"></div>
           <div className="flex flex-col items-center gap-6 animate__animated animate__fadeIn relative z-10">
             <div className="relative">
               <div className="w-20 h-20 rounded-full bg-gradient-to-br from-blue-500/20 to-cyan-500/20 flex items-center justify-center backdrop-blur-sm border border-blue-500/30">
