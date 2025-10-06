@@ -95,7 +95,7 @@ export default function TikTokItem({
 
           {/* Sources button - fixed at bottom on mobile */}
           <div
-            className={`absolute bottom-4 left-0 w-full px-4 md:px-8 md:static md:mt-8 transform transition-all duration-500 delay-500 ${
+            className={`absolute bottom-4 left-4 md:static md:mt-8 transform transition-all duration-500 delay-500 ${
               visibleBullets.length === post.contents.length
                 ? "translate-x-0 opacity-100"
                 : "-translate-x-20 opacity-0"
@@ -103,7 +103,7 @@ export default function TikTokItem({
           >
             <button
               onClick={onSourcesClick}
-              className="flex items-center gap-2 text-blue-400 hover:text-blue-300 bg-blue-600/20 hover:bg-blue-600/30 border border-blue-500/30 hover:border-blue-400/50 py-2.5 px-5 rounded-full transition-all duration-200 backdrop-blur-sm"
+              className="flex items-center gap-2 text-slate-400 hover:text-slate-300 bg-slate-600/20 hover:bg-blue-600/30 border border-slate-500/30 hover:border-blue-400/50 py-2.5 px-5 rounded-full transition-all duration-200 backdrop-blur-sm"
             >
               <Link size={18} />
               <span className="font-semibold">Fuentes</span>

@@ -14,7 +14,6 @@ const categories = [
   "Medioambiente",
   "Cultura",
   "Internacional",
-  "Conflictos",
   "Salud",
   "Seguridad",
   "Entretenimiento",
