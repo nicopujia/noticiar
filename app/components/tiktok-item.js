@@ -56,6 +56,7 @@ export default function TikTokItem({
         backgroundImage: `url(${post.image})`,
         backgroundRepeat: "no-repeat",
         backgroundSize: "cover",
+        backgroundPosition: "center",
       }}
     >
       <div className="w-full h-full absolute bg-black/80" />
