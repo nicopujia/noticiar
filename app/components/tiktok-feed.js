@@ -23,7 +23,11 @@ export default function TikTokFeed({ posts }) {
   useEffect(() => {
     const preferences = JSON.parse(localStorage.getItem("preferences")) || [];
     const filtered = posts.filter((post) => {
-      return post.category.some((category) => preferences.includes(category));
+      return (
+        post.image !== null &&
+        post.sources.length > 1 &&
+        post.category.some((category) => preferences.includes(category))
+      );
     });
 
     if (filtered.length === 0 && preferences.length > 0) {
