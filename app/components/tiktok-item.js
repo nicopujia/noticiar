@@ -74,7 +74,7 @@ export default function TikTokItem({
       {isExpanded && (
         <div className="w-full h-[calc(100%-4rem)] px-4 md:px-8 overflow-y-auto">
           {/* Title at the top of expanded content */}
-          <h2 className="text-2xl md:text-3xl font-bold mb-4 md:mb-8 transform transition-all duration-500 translate-x-0 opacity-100">
+          <h2 className="text-2xl md:text-3xl font-bold mb-4 md:mb-8 pt-10 md:pt-4 transform transition-all duration-500 translate-x-0 opacity-100">
             {post.title}
           </h2>
 
