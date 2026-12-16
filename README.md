@@ -1,36 +1,47 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://github.com/vercel/next.js/tree/canary/packages/create-next-app).
+# Noticiar
 
-## Getting Started
+A news app with one reader: you. Your personal agent sets it up, reads the news every day, and publishes only what you can't afford to miss. Most days that is nothing.
 
-First, run the development server:
+<p>
+  <img src="docs/heading.png" width="250" alt="A story filling the screen, with only its heading">
+  <img src="docs/bullets.png" width="250" alt="The same story after a tap, with three short points and links to its sources">
+  <img src="docs/up-to-date.png" width="250" alt="The last screen, which says: You're up to date">
+</p>
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+- One story per screen. Tap it for 3 short points, and open the sources if you want more.
+- At most 3 stories a day. When you reach the end, you're up to date.
+- It installs on your phone like any other app, and it works offline.
+
+## Install
+
+Paste this into your personal agent (Claude Code, Codex, OpenClaw, Hermes, or any other that can run commands):
+
+```text
+Set up Noticiar for me. It is a news app that you will host and keep up to date for me.
+
+Clone https://github.com/nicopujia/noticiar somewhere permanent, read INSTALL.md in it, and follow it to the end. Decide the technical details yourself. Ask me only what you can't find out, and before anything that costs money or makes something public.
+
+You are done when the app opens on my phone with real stories in it, and you are scheduled to update it every day without me.
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Your agent needs three things:
 
-You can start editing the page by modifying `app/page.js`. The page auto-updates as you edit the file.
+- A computer that is on when the daily update runs, such as a small server.
+- Web access, to read the news.
+- A way to start itself on a schedule.
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Change what you get
 
-## Learn More
+Tell your agent, in your own words: "less about funding rounds", "follow this person", "why did you skip that?". It keeps your preferences in a private file that never leaves its computer.
 
-To learn more about Next.js, take a look at the following resources:
+## How it works
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+| Part | What it does |
+|---|---|
+| [INSTALL.md](INSTALL.md) | What your agent follows once, to set everything up. |
+| [DAILY.md](DAILY.md) | What your agent follows every day. |
+| [brief.example.md](brief.example.md) | The starting point for your preferences: who you are, what counts as news, and where to look. |
+| [publish.py](publish.py) | Checks each story, finds its picture, and adds it to the app. |
+| [public/](public) | The app. Plain files, with no build step, accounts, or tracking. |
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+The [first version](https://github.com/nicopujia/noticiar/tree/shipba) was made in 24 hours at the ShipBA hackathon. [It is still online](https://noticiar.vercel.app).

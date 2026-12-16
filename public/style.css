@@ -1,0 +1,52 @@
+@font-face { font-family: Archivo; src: url(/archivo.woff2) format("woff2"); font-weight: 100 900; font-stretch: 62% 125%; font-display: swap; }
+/* Starts fast and settles softly, like the phone's own animations. */
+:root { --ease: cubic-bezier(.32, .72, 0, 1); }
+* { box-sizing: border-box; margin: 0; }
+html, body { height: 100%; overflow: hidden; overscroll-behavior: none; background: #000; color: #fff; color-scheme: dark; }
+body { font: 1.0625rem/1.45 system-ui, sans-serif; -webkit-tap-highlight-color: transparent; }
+main { height: 100dvh; overflow-y: scroll; scroll-snap-type: y mandatory; scrollbar-width: none; outline: 0; }
+
+/* One story per screen. The column stays narrow on a computer. */
+section { position: relative; height: 100dvh; scroll-snap-align: start; scroll-snap-stop: always; overflow: hidden; display: flex; flex-direction: column; padding: calc(env(safe-area-inset-top) + 1.25rem) max(1.5rem, 50% - 16rem) calc(env(safe-area-inset-bottom) + 1.5rem); }
+h2 { font: 750 2.375rem/1.04 Archivo, sans-serif; font-stretch: 88%; letter-spacing: -.015em; text-wrap: balance; }
+.story { cursor: pointer; background: radial-gradient(120% 80% at 20% 100%, hsl(var(--hue) 55% 24%), hsl(var(--hue) 45% 7%)); }
+.story > :not(.glow) { position: relative; }
+.story header { display: flex; justify-content: space-between; font-size: .875rem; color: #ffffffb3; font-variant-numeric: tabular-nums; }
+
+/* A tiny blurred copy of the picture colors the whole screen. */
+.glow { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+
+/* Opening a story fades the picture and slides the heading to the top. Only transform and opacity change, which the graphics chip moves without rearranging the page. */
+.story::before, .story::after { content: ""; order: 1; flex: 1 0 0; }
+.story::after { order: 4; }
+.art { order: 2; transition: transform .5s var(--ease), opacity .35s ease-out .08s; will-change: transform, opacity; }
+.art img { display: block; width: 100%; aspect-ratio: 1.9; object-fit: cover; border-radius: .75rem; }
+.open .art { transform: translateY(calc(var(--lift) * .4)) scale(.94); opacity: 0; transition: transform .5s var(--ease), opacity .18s ease-out; }
+.story h2 { order: 3; padding-top: 1.5rem; }
+.story h2, .who { transition: transform .5s var(--ease); will-change: transform; }
+.open h2, .open .who { transform: translateY(var(--lift)); }
+.story h2 button { all: unset; cursor: pointer; }
+.story h2 button:focus-visible { outline: 2px solid; outline-offset: .375rem; border-radius: .125rem; }
+.story:not(:has(.art)) h2 { font-size: 3rem; }
+.who { order: 3; padding-top: .625rem; color: #ffffffb3; }
+
+.story > .more { position: absolute; top: var(--top, 0); bottom: 0; left: 0; right: 0; padding: inherit; padding-top: 0; display: flex; flex-direction: column; visibility: hidden; transition: visibility .15s; }
+.story.open > .more { visibility: visible; }
+ul { list-style: none; padding: 1.25rem 0 0; }
+li { padding: .875rem 0; border-top: 1px solid #ffffff2e; }
+li, nav { opacity: 0; transform: translateY(1.5rem); transition: opacity .15s, transform 0s .15s; will-change: transform, opacity; }
+.open li, .open nav { opacity: 1; transform: none; transition: opacity .4s ease-out, transform .55s var(--ease); transition-delay: calc(.16s + var(--i) * .045s); }
+nav { margin-top: auto; padding-top: 1rem; display: flex; flex-wrap: wrap; gap: .5rem; }
+nav a { padding: .6875rem 1rem; border-radius: 99px; background: #ffffff24; color: #fff; font-size: .9375rem; font-weight: 600; text-decoration: none; }
+nav a::after { content: " ↗"; color: #ffffffa6; }
+
+.end { justify-content: center; gap: .75rem; background: #000; }
+.end svg { width: 3rem; height: 3rem; color: #4ade80; margin-left: -.375rem; }
+.end h2 { font-size: 3rem; }
+.end p { color: #a3a3a3; }
+.end .older { position: absolute; bottom: calc(env(safe-area-inset-bottom) + 1.5rem); }
+
+/* Small phones. */
+@media (max-height: 700px) { body { font-size: 1rem; } .story h2 { font-size: 2rem; padding-top: 1rem; } .story:not(:has(.art)) h2 { font-size: 2.5rem; } li { padding: .625rem 0; } }
+
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
