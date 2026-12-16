@@ -45,3 +45,7 @@ Tell your agent, in your own words: "less about funding rounds", "follow this pe
 | [public/](public) | The app. Plain files, with no build step, accounts, or tracking. |
 
 The [first version](https://github.com/nicopujia/noticiar/tree/shipba) was made in 24 hours at the ShipBA hackathon. [It is still online](https://noticiar.vercel.app).
+
+## License
+
+[MIT](LICENSE). The Archivo font has [its own open license](public/archivo-license.txt).
